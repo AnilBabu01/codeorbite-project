@@ -15,60 +15,97 @@ const roles = [
 
 const Careers = () => {
   return (
-    <section className="relative bg-gradient-to-b from-indigo-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-950 dark:to-black py-24">
-      <div className="container mx-auto px-4">
-        {/* Section Header */}
+    <section className="relative py-28 bg-black overflow-hidden">
+      {/* Background Glow */}
+      <div className="absolute top-[-100px] left-[-100px] w-[300px] h-[300px] bg-purple-600 opacity-30 blur-[120px] rounded-full"></div>
+      <div className="absolute bottom-[-100px] right-[-100px] w-[300px] h-[300px] bg-indigo-600 opacity-30 blur-[120px] rounded-full"></div>
+
+      <div className="container mx-auto px-6 relative z-10">
+        
+        {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, y: 60 }}
+          whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="text-center mb-16"
+          className="text-center mb-20"
         >
-          <h2 className="text-4xl mt-4 font-extrabold text-gray-900 dark:text-white md:text-5xl">
-            Join Our Team
+          <h2 className="text-5xl font-extrabold text-white">
+            🚀 Build Your Future With Us
           </h2>
-          <p className="mt-4 text-lg text-gray-700 dark:text-gray-300 md:text-xl">
-            Explore exciting roles and grow with us. Send your resume to{" "}
-            <span className="text-indigo-600 dark:text-purple-400 font-semibold">
+          <p className="mt-6 text-lg text-gray-400 max-w-2xl mx-auto">
+            Join our innovative team and work on exciting real-world projects.
+            Send your resume to{" "}
+            <span className="text-purple-400 font-semibold">
               codeorbote@gmail.com
             </span>
           </p>
         </motion.div>
 
-        {/* Roles Grid */}
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {/* Cards */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
           {roles.map((role, index) => (
             <motion.div
               key={role.title}
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: index * 0.2 }}
-              className="group relative overflow-hidden rounded-2xl bg-white shadow-xl dark:bg-gray-800 p-8 cursor-pointer transition-all duration-500 hover:scale-105 hover:shadow-2xl"
+              initial={{ opacity: 0, y: 60 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.15 }}
+              className="relative group"
             >
-              {/* Icon */}
-              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-indigo-100 text-indigo-600 dark:bg-purple-700 dark:text-white transition-colors duration-300 group-hover:bg-indigo-600 group-hover:text-white">
-                <FaBriefcase size={20} />
+              {/* Gradient Border */}
+              <div className="absolute inset-0 rounded-2xl p-[2px] bg-gradient-to-r from-purple-500 via-indigo-500 to-pink-500 opacity-70 group-hover:opacity-100 blur-sm"></div>
+
+              {/* Card */}
+              <div className="relative rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 p-8 h-full flex flex-col justify-between transition-all duration-500 group-hover:-translate-y-2 group-hover:shadow-[0_0_30px_rgba(139,92,246,0.6)]">
+                
+                {/* Icon */}
+                <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-r from-purple-500 to-indigo-500 text-white mb-6 shadow-lg">
+                  <FaBriefcase size={20} />
+                </div>
+
+                {/* Content */}
+                <div>
+                  <h3 className="text-2xl font-bold text-white mb-2">
+                    {role.title}
+                  </h3>
+                  <p className="text-gray-400 mb-6">
+                    {role.experience}
+                  </p>
+                </div>
+
+                {/* Button */}
+                <a
+                  href={`mailto:codeorbote@gmail.com?subject=Application for ${role.title}`}
+                  className="relative inline-flex items-center justify-center px-6 py-3 overflow-hidden font-semibold text-white rounded-lg group"
+                >
+                  <span className="absolute inset-0 bg-gradient-to-r from-purple-600 to-indigo-600 transition-all duration-300 group-hover:scale-110"></span>
+                  <span className="relative z-10">Apply Now</span>
+                </a>
               </div>
-
-              {/* Role Info */}
-              <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2 transition-colors duration-300 group-hover:text-indigo-600 dark:group-hover:text-purple-400">
-                {role.title}
-              </h3>
-              <p className="text-gray-600 dark:text-gray-300 mb-6">{role.experience}</p>
-
-              {/* Apply Button */}
-              <a
-                href={`mailto:codeorbote@gmail.com?subject=Job Application&body=Hello,%0D%0A%0D%0AI am interested in applying for the position of ${role.title}. Please find my resume attached.%0D%0A%0D%0AThank you.`}
-                className="inline-block rounded-lg bg-gradient-to-r from-indigo-600 to-purple-600 px-6 py-3 font-semibold text-white shadow-lg transition-all duration-300 hover:from-indigo-700 hover:to-purple-700 hover:shadow-xl"
-              >
-                Apply Now
-              </a>
-
-              {/* Decorative Overlay */}
-              <div className="absolute top-0 left-0 -z-10 h-full w-full bg-gradient-to-tr from-indigo-50 to-purple-50 opacity-0 transition-opacity duration-500 group-hover:opacity-100 dark:from-gray-700 dark:to-purple-900 rounded-2xl"></div>
             </motion.div>
           ))}
         </div>
+
+        {/* Bottom CTA */}
+        <motion.div
+          initial={{ opacity: 0, y: 60 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4 }}
+          className="mt-24 text-center"
+        >
+          <h3 className="text-3xl text-white font-bold mb-4">
+            Didn’t find your role?
+          </h3>
+          <p className="text-gray-400 mb-6">
+            We’re always looking for talented people. Send us your resume anyway!
+          </p>
+
+          <a
+            href="mailto:codeorbote@gmail.com"
+            className="inline-block px-8 py-4 rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-semibold shadow-lg hover:scale-105 transition"
+          >
+            Send Resume
+          </a>
+        </motion.div>
       </div>
     </section>
   );

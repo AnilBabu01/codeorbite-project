@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { motion, Variants } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect } from "react";
 
 export type Testimonial = {
   id: number;
@@ -42,115 +43,101 @@ const testimonialData: Testimonial[] = [
   },
 ];
 
-/* ===============================
-   Animation Variants (Typed)
-================================ */
-
-const containerVariants: Variants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.2,
-    },
-  },
-};
-
-const cardVariants: Variants = {
-  hidden: { opacity: 0, y: 60 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: "easeOut" },
-  },
-};
-
-const headingVariants: Variants = {
-  hidden: { opacity: 0, y: -40 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: "easeOut" },
-  },
-};
-
-/* ===============================
-   Component
-================================ */
-
 const Testimonials = () => {
+  const [index, setIndex] = useState(0);
+
+  // Auto Slide
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setIndex((prev) => (prev + 1) % testimonialData.length);
+    }, 4000);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
-    <section className="relative py-20 bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 overflow-hidden">
+    <section className="relative py-24 bg-black text-white overflow-hidden">
       
-      {/* Background Blur Effects */}
-      <div className="absolute top-[-100px] left-[-100px] w-[300px] h-[300px] bg-white/20 rounded-full blur-3xl animate-pulse"></div>
-      <div className="absolute bottom-[-120px] right-[-120px] w-[350px] h-[350px] bg-white/20 rounded-full blur-3xl animate-pulse"></div>
+      {/* Glow Background */}
+      <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_20%_20%,rgba(168,85,247,0.3),transparent_40%),radial-gradient(circle_at_80%_80%,rgba(59,130,246,0.3),transparent_40%)]"></div>
 
-      <div className="container relative z-10 mx-auto px-4">
+      <div className="container mx-auto px-4 relative z-10">
         
-        {/* Section Heading */}
-        <motion.div
-          variants={headingVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="text-center max-w-2xl mx-auto mb-16"
-        >
-          <h2 className="text-4xl font-bold text-white mb-4">
-            What Our Clients Say
+        {/* Heading */}
+        <div className="text-center mb-16">
+          <h2 className="text-4xl font-bold mb-4 bg-gradient-to-r from-purple-400 to-blue-400 text-transparent bg-clip-text">
+            Client Testimonials
           </h2>
-          <p className="text-white/80">
-            We help businesses scale faster with modern IT solutions.{" "}
-            Here&apos;s what our partners say about working with us.
+          <p className="text-gray-400 max-w-xl mx-auto">
+            Real feedback from our happy clients around the world.
           </p>
-        </motion.div>
+        </div>
 
-        {/* Testimonials Grid */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="grid gap-8 md:grid-cols-2 lg:grid-cols-3"
-        >
-          {testimonialData.map((item) => (
+        {/* Slider */}
+        <div className="max-w-3xl mx-auto relative">
+          <AnimatePresence mode="wait">
             <motion.div
-              key={item.id}
-              variants={cardVariants}
-              whileHover={{ scale: 1.05 }}
-              className="backdrop-blur-lg bg-white/10 border border-white/20 rounded-2xl p-8 text-white shadow-xl transition-all"
+              key={testimonialData[index].id}
+              initial={{ opacity: 0, y: 60, scale: 0.9 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -60, scale: 0.9 }}
+              transition={{ duration: 0.6 }}
+              className="relative p-[2px] rounded-3xl bg-gradient-to-r from-purple-500 via-pink-500 to-blue-500"
             >
-              {/* Stars */}
-              <div className="flex mb-4">
-                {Array.from({ length: item.star }).map((_, index) => (
-                  <span key={index} className="text-yellow-400 text-lg">
-                    ★
-                  </span>
-                ))}
-              </div>
-
-              {/* Content */}
-              <p className="mb-6 text-white/90 leading-relaxed">
-                {item.content}
-              </p>
-
-              {/* User Info */}
-              <div className="flex items-center gap-4">
-                <div className="relative w-12 h-12 rounded-full overflow-hidden border-2 border-white">
-                  <Image
-                    src={item.image}
-                    alt={item.name}
-                    fill
-                    className="object-cover"
-                  />
+              {/* Glass Card */}
+              <div className="rounded-3xl bg-white/5 backdrop-blur-xl p-10 border border-white/10 shadow-2xl">
+                
+                {/* Stars */}
+                <div className="flex justify-center mb-6">
+                  {Array.from({ length: testimonialData[index].star }).map(
+                    (_, i) => (
+                      <span key={i} className="text-yellow-400 text-xl">
+                        ★
+                      </span>
+                    )
+                  )}
                 </div>
-                <div>
-                  <h4 className="font-semibold">{item.name}</h4>
-                  <p className="text-sm text-white/70">{item.designation}</p>
+
+                {/* Content */}
+                <p className="text-center text-lg text-gray-300 leading-relaxed mb-8">
+                  "{testimonialData[index].content}"
+                </p>
+
+                {/* User */}
+                <div className="flex flex-col items-center">
+                  <div className="relative w-16 h-16 rounded-full overflow-hidden border-2 border-purple-400 mb-3">
+                    <Image
+                      src={testimonialData[index].image}
+                      alt={testimonialData[index].name}
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                  <h4 className="font-semibold text-lg">
+                    {testimonialData[index].name}
+                  </h4>
+                  <p className="text-sm text-gray-400">
+                    {testimonialData[index].designation}
+                  </p>
                 </div>
               </div>
             </motion.div>
-          ))}
-        </motion.div>
+          </AnimatePresence>
+
+          {/* Dots */}
+          <div className="flex justify-center mt-8 gap-3">
+            {testimonialData.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => setIndex(i)}
+                className={`h-3 w-3 rounded-full transition-all ${
+                  i === index
+                    ? "bg-purple-500 w-6"
+                    : "bg-gray-600 hover:bg-gray-400"
+                }`}
+              />
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -10,161 +10,132 @@ const Hero = () => {
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
 
   return (
-    <section
-      id="home"
-      className="relative z-10 overflow-hidden bg-white pt-[120px] pb-20 dark:bg-gray-dark md:pt-[150px] md:pb-[120px] xl:pt-[180px] xl:pb-[160px]"
-    >
-      <div className="container">
-        <div className="grid items-center gap-12 lg:grid-cols-2">
+    <section className="relative overflow-hidden bg-black text-white">
+      
+      {/* 🌈 Gradient Background */}
+      <div className="absolute inset-0 -z-10">
+        <div className="absolute top-[-200px] left-[-200px] h-[500px] w-[500px] rounded-full bg-purple-600 opacity-30 blur-3xl"></div>
+        <div className="absolute bottom-[-200px] right-[-200px] h-[500px] w-[500px] rounded-full bg-blue-600 opacity-30 blur-3xl"></div>
+      </div>
 
-          {/* LEFT SIDE CONTENT */}
+      <div className="container py-20 lg:py-28">
+        <div className="grid items-center gap-16 lg:grid-cols-2">
+
+          {/* LEFT CONTENT */}
           <motion.div
-            initial={{ opacity: 0, x: -80 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
+            initial={{ opacity: 0, y: 50 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
           >
-            <motion.span
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="inline-block mb-6 rounded-full bg-gradient-to-r from-primary to-blue-500 px-5 py-2 text-sm font-semibold text-white shadow-md"
-            >
-              🚀 #1 Software Development Company
-            </motion.span>
+            <span className="mb-6 inline-block rounded-full bg-white/10 px-4 py-2 text-sm backdrop-blur-md">
+              🔥 Trusted by 500+ Clients
+            </span>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="mb-6 text-4xl font-extrabold leading-tight text-black dark:text-white sm:text-5xl xl:text-6xl"
-            >
-              Building Digital Products
-              <br />
-              <span className="bg-gradient-to-r from-primary via-blue-500 to-purple-500 bg-clip-text text-transparent">
-                That Drive Real Growth
+            <h1 className="mb-6 text-4xl font-extrabold leading-tight sm:text-5xl xl:text-6xl">
+              We Build
+              <span className="block bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
+                Scalable SaaS Products
               </span>
-            </motion.h1>
+              That Users Love ❤️
+            </h1>
 
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.6 }}
-              className="mb-8 max-w-lg text-lg text-body-color dark:text-body-color-dark"
-            >
-              We design and develop high-performance websites, mobile apps,
-              and SaaS platforms that help businesses scale faster and smarter.
-            </motion.p>
+            <p className="mb-8 max-w-lg text-lg text-gray-300">
+              From idea to launch, we craft high-performance apps,
+              stunning UI/UX, and powerful backend systems to help
+              your business grow exponentially.
+            </p>
 
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8 }}
-              className="flex flex-wrap gap-4"
-            >
+            {/* BUTTONS */}
+            <div className="flex flex-wrap gap-4">
               <Link
                 href={whatsappUrl}
                 target="_blank"
-                className="rounded-xl bg-primary px-8 py-4 font-semibold text-white shadow-xl transition hover:scale-105 hover:bg-primary/90"
+                className="rounded-xl bg-gradient-to-r from-purple-500 to-blue-500 px-8 py-4 font-semibold shadow-lg transition hover:scale-105"
               >
-                💬 Start a Project
+                🚀 Start Project
               </Link>
 
               <Link
                 href="/portfolio"
-                className="rounded-xl border-2 border-primary px-8 py-4 font-semibold text-primary transition hover:bg-primary hover:text-white"
+                className="rounded-xl border border-white/30 px-8 py-4 font-semibold backdrop-blur-md hover:bg-white/10"
               >
-                View Portfolio
+                View Work
               </Link>
-            </motion.div>
+            </div>
 
-            {/* STATS WITH ANIMATION */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 1 }}
-              className="mt-12 flex gap-10"
-            >
+            {/* STATS */}
+            <div className="mt-12 flex gap-10">
               {[
-                { number: "500+", label: "Projects Completed" },
-                { number: "10+", label: "Years Experience" },
+                { number: "500+", label: "Projects" },
+                { number: "10+", label: "Years" },
                 { number: "24/7", label: "Support" },
-              ].map((stat, i) => (
-                <motion.div
-                  key={i}
-                  whileHover={{ scale: 1.1 }}
-                  transition={{ type: "spring", stiffness: 200 }}
-                >
-                  <h3 className="text-3xl font-bold text-primary">
-                    {stat.number}
-                  </h3>
-                  <p className="text-sm text-body-color dark:text-body-color-dark">
-                    {stat.label}
-                  </p>
-                </motion.div>
-              ))}
-            </motion.div>
-          </motion.div>
-
-          {/* RIGHT SIDE CARD */}
-          <motion.div
-            initial={{ opacity: 0, x: 80 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            className="relative mx-auto w-full max-w-[520px]"
-          >
-            <motion.div
-              whileHover={{ scale: 1.03 }}
-              transition={{ type: "spring", stiffness: 150 }}
-              className="rounded-3xl bg-white p-8 shadow-2xl dark:bg-white/10 backdrop-blur-lg border border-gray-100 dark:border-white/20"
-            >
-              <div className="mb-6 flex items-center justify-between">
-                <h3 className="text-xl font-bold text-black dark:text-white">
-                  Project Analytics
-                </h3>
-                <span className="text-sm text-green-500 font-semibold">
-                  +32% Growth
-                </span>
-              </div>
-
-              {/* Animated Progress Bars */}
-              {[
-                { label: "UI/UX Design", width: "95%", color: "bg-primary" },
-                { label: "Development", width: "90%", color: "bg-blue-500" },
-                { label: "Deployment", width: "85%", color: "bg-purple-500" },
-                { label: "DevOps", width: "88%", color: "bg-purple-500" },
               ].map((item, i) => (
-                <div key={i} className="mb-6">
-                  <div className="mb-2 flex justify-between text-sm">
-                    <span>{item.label}</span>
-                    <span className="font-semibold">{item.width}</span>
-                  </div>
-                  <div className="h-2 w-full rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      animate={{ width: item.width }}
-                      transition={{ duration: 1, delay: 0.5 + i * 0.2 }}
-                      className={`h-2 rounded-full ${item.color}`}
-                    />
-                  </div>
+                <div key={i}>
+                  <h3 className="text-3xl font-bold text-white">
+                    {item.number}
+                  </h3>
+                  <p className="text-sm text-gray-400">{item.label}</p>
                 </div>
               ))}
-            </motion.div>
+            </div>
+          </motion.div>
 
-            {/* Floating Cards Animation */}
+          {/* RIGHT VISUAL */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7 }}
+            className="relative mx-auto w-full max-w-[500px]"
+          >
+            {/* MAIN CARD */}
+            <div className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl shadow-2xl">
+
+              <h3 className="mb-6 text-xl font-semibold">
+                📊 SaaS Growth Dashboard
+              </h3>
+
+              {/* METRICS */}
+              <div className="space-y-5">
+                {[
+                  { label: "Users Growth", value: "92%" },
+                  { label: "Performance", value: "97%" },
+                  { label: "Conversion", value: "85%" },
+                  { label: "Retention", value: "89%" },
+                ].map((item, i) => (
+                  <div key={i}>
+                    <div className="mb-1 flex justify-between text-sm">
+                      <span>{item.label}</span>
+                      <span>{item.value}</span>
+                    </div>
+
+                    <div className="h-2 w-full rounded-full bg-white/10">
+                      <motion.div
+                        initial={{ width: 0 }}
+                        animate={{ width: item.value }}
+                        transition={{ duration: 1, delay: i * 0.2 }}
+                        className="h-2 rounded-full bg-gradient-to-r from-purple-500 to-blue-500"
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* FLOATING BADGES */}
             <motion.div
               animate={{ y: [0, -10, 0] }}
-              transition={{ duration: 3, repeat: Infinity }}
-              className="absolute -top-8 -left-8 rounded-2xl bg-primary/10 px-6 py-4 shadow-lg backdrop-blur-md"
+              transition={{ repeat: Infinity, duration: 3 }}
+              className="absolute -top-6 -left-6 rounded-xl bg-white/10 px-4 py-2 text-sm backdrop-blur-md"
             >
-              🚀 Fast Delivery
+              ⚡ Fast Delivery
             </motion.div>
 
             <motion.div
               animate={{ y: [0, 10, 0] }}
-              transition={{ duration: 3, repeat: Infinity }}
-              className="absolute -bottom-8 -right-8 rounded-2xl bg-blue-500/10 px-6 py-4 shadow-lg backdrop-blur-md"
+              transition={{ repeat: Infinity, duration: 3 }}
+              className="absolute -bottom-6 -right-6 rounded-xl bg-white/10 px-4 py-2 text-sm backdrop-blur-md"
             >
-              ⭐ 5 Star Rating
+              ⭐ 5.0 Rating
             </motion.div>
           </motion.div>
         </div>
