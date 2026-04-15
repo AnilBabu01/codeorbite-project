@@ -36,7 +36,7 @@ const Careers = () => {
             Join our innovative team and work on exciting real-world projects.
             Send your resume to{" "}
             <span className="text-purple-400 font-semibold">
-              codeorbote@gmail.com
+              codeorbite@gmail.com
             </span>
           </p>
         </motion.div>
@@ -74,7 +74,7 @@ const Careers = () => {
 
                 {/* Button */}
                 <a
-                  href={`mailto:codeorbote@gmail.com?subject=Application for ${role.title}`}
+                  href={`mailto:codeorbite@gmail.com?subject=Application for ${role.title}`}
                   className="relative inline-flex items-center justify-center px-6 py-3 overflow-hidden font-semibold text-white rounded-lg group"
                 >
                   <span className="absolute inset-0 bg-gradient-to-r from-purple-600 to-indigo-600 transition-all duration-300 group-hover:scale-110"></span>
@@ -100,7 +100,7 @@ const Careers = () => {
           </p>
 
           <a
-            href="mailto:codeorbote@gmail.com"
+            href="mailto:codeorbite@gmail.com"
             className="inline-block px-8 py-4 rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-semibold shadow-lg hover:scale-105 transition"
           >
             Send Resume

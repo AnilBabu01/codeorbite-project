@@ -56,12 +56,10 @@ const Testimonials = () => {
 
   return (
     <section className="relative py-24 bg-black text-white overflow-hidden">
-      
       {/* Glow Background */}
       <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_20%_20%,rgba(168,85,247,0.3),transparent_40%),radial-gradient(circle_at_80%_80%,rgba(59,130,246,0.3),transparent_40%)]"></div>
 
       <div className="container mx-auto px-4 relative z-10">
-        
         {/* Heading */}
         <div className="text-center mb-16">
           <h2 className="text-4xl font-bold mb-4 bg-gradient-to-r from-purple-400 to-blue-400 text-transparent bg-clip-text">
@@ -85,7 +83,6 @@ const Testimonials = () => {
             >
               {/* Glass Card */}
               <div className="rounded-3xl bg-white/5 backdrop-blur-xl p-10 border border-white/10 shadow-2xl">
-                
                 {/* Stars */}
                 <div className="flex justify-center mb-6">
                   {Array.from({ length: testimonialData[index].star }).map(
@@ -99,7 +96,7 @@ const Testimonials = () => {
 
                 {/* Content */}
                 <p className="text-center text-lg text-gray-300 leading-relaxed mb-8">
-                  "{testimonialData[index].content}"
+                  &quot;{testimonialData[index].content}&quot;
                 </p>
 
                 {/* User */}
